@@ -1,6 +1,7 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { FeedLockOverlay } from '@/src/components/FeedLockOverlay';
 import { LunchCard } from '@/src/components/LunchCard';
 import { mergeFeed } from '@/src/lib/feed';
 import { MOCK_FRIEND_POSTS } from '@/src/mocks/friends';
@@ -8,6 +9,7 @@ import { usePosts } from '@/src/state/PostsContext';
 
 export default function FeedScreen() {
   const { myPosts } = usePosts();
+  const hasPostedThisSession = myPosts.length > 0;
   const feed = mergeFeed(myPosts, MOCK_FRIEND_POSTS);
 
   return (
@@ -16,13 +18,17 @@ export default function FeedScreen() {
         <Text style={styles.title}>Lunch Feed</Text>
         <Text style={styles.subtitle}>Where friends are eating today</Text>
       </View>
-      <FlatList
-        data={feed}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <LunchCard post={item} />}
-        contentContainerStyle={styles.list}
-        showsVerticalScrollIndicator={false}
-      />
+      {!hasPostedThisSession ? (
+        <FeedLockOverlay />
+      ) : (
+        <FlatList
+          data={feed}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => <LunchCard post={item} />}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
+        />
+      )}
     </SafeAreaView>
   );
 }

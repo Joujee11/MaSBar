@@ -11,7 +11,8 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSCameraUsageDescription": "MaSBar needs camera access to capture your lunch photo.",
-        "NSPhotoLibraryUsageDescription": "MaSBar needs photo library access to pick your lunch photo."
+        "NSPhotoLibraryUsageDescription": "MaSBar needs photo library access to pick your lunch photo.",
+        "NSLocationWhenInUseUsageDescription": "MaSBar needs your location to tag where you are eating lunch."
       }
     },
     "android": {
@@ -24,7 +25,9 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_MEDIA_IMAGES"
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
       ]
     },
     "web": {
@@ -47,6 +50,12 @@
         {
           "photosPermission": "MaSBar needs photo library access to pick your lunch photo.",
           "cameraPermission": "MaSBar needs camera access to capture your lunch photo."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "MaSBar needs your location to tag where you are eating lunch."
         }
       ]
     ],

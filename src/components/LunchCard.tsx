@@ -1,5 +1,6 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { openInMaps } from '@/src/lib/openInMaps';
 import type { LunchPost } from '@/src/types/lunch';
 
 function formatRelativeTime(timestamp: number): string {
@@ -24,12 +25,22 @@ type LunchCardProps = {
 };
 
 export function LunchCard({ post }: LunchCardProps) {
+  const { location } = post;
+
+  const handleLocationPress = () => {
+    openInMaps(location.latitude, location.longitude, location.placeName);
+  };
+
   return (
     <View style={styles.card}>
       <Image source={getPhotoSource(post.photo)} style={styles.photo} resizeMode="cover" />
       <View style={styles.meta}>
         <Text style={styles.name}>{post.displayName}</Text>
-        {post.placeName ? <Text style={styles.place}>{post.placeName}</Text> : null}
+        {location.placeName ? (
+          <Pressable onPress={handleLocationPress} hitSlop={8}>
+            <Text style={styles.place}>{location.placeName}</Text>
+          </Pressable>
+        ) : null}
         <Text style={styles.time}>{formatRelativeTime(post.createdAt)}</Text>
       </View>
     </View>
@@ -61,6 +72,7 @@ const styles = StyleSheet.create({
     color: '#f5a623',
     fontSize: 15,
     fontWeight: '600',
+    textDecorationLine: 'underline',
   },
   time: {
     color: '#999',

@@ -13,12 +13,16 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LocationPinPicker } from '@/src/components/LocationPinPicker';
+import { getLocationFromGps } from '@/src/lib/location';
 import { usePosts } from '@/src/state/PostsContext';
+import type { PostLocation } from '@/src/types/lunch';
 
 export default function PostScreen() {
   const { displayName, setDisplayName, addPost } = usePosts();
   const [placeName, setPlaceName] = useState('');
   const [photoUri, setPhotoUri] = useState<string | null>(null);
+  const [pinPickerVisible, setPinPickerVisible] = useState(false);
 
   const pickFromLibrary = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -53,21 +57,50 @@ export default function PostScreen() {
     }
   };
 
-  const handleSave = () => {
-    if (!photoUri) {
-      Alert.alert('Photo required', 'Pick or capture a lunch photo first.');
-      return;
-    }
+  const savePost = (location: PostLocation) => {
+    if (!photoUri) return;
 
     addPost({
       displayName: displayName.trim() || 'You',
-      placeName: placeName.trim(),
       photo: photoUri,
+      location,
     });
 
     setPlaceName('');
     setPhotoUri(null);
     router.push('/');
+  };
+
+  const handleSave = async () => {
+    if (!photoUri) {
+      Alert.alert('Photo required', 'Pick or capture a lunch photo first.');
+      return;
+    }
+
+    const gpsLocation = await getLocationFromGps(placeName);
+    if (gpsLocation) {
+      savePost(gpsLocation);
+      return;
+    }
+
+    if (!placeName.trim()) {
+      Alert.alert(
+        'Place name required',
+        'Enter where you are eating, then pick your location on the map.',
+      );
+      return;
+    }
+
+    setPinPickerVisible(true);
+  };
+
+  const handlePinConfirm = (location: PostLocation) => {
+    setPinPickerVisible(false);
+    savePost(location);
+  };
+
+  const handlePinCancel = () => {
+    setPinPickerVisible(false);
   };
 
   return (
@@ -118,6 +151,13 @@ export default function PostScreen() {
           <Text style={styles.saveButtonText}>Save & go to Feed</Text>
         </Pressable>
       </ScrollView>
+
+      <LocationPinPicker
+        visible={pinPickerVisible}
+        placeName={placeName}
+        onConfirm={handlePinConfirm}
+        onCancel={handlePinCancel}
+      />
     </SafeAreaView>
   );
 }

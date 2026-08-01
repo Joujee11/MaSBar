@@ -5,7 +5,9 @@
 | **RFC** | 0001 |
 | **Title** | MaSBar Expo Go Demo MVP |
 | **Status** | Proposed |
-| **Related** | [PRD.md](./PRD.md) v1.0 |
+| **Related** | [PRD.md](./PRD.md) v1.0 (superseded by v1.1 for feed/location) |
+
+> **Note:** Feed gating, location capture, and maps deep links are specified in [RFC-0002](./RFC-0002-post-to-view-location.md). Sections 4.4 (Feed), 4.5 (Post location), and 4.9 (LunchCard) of this RFC are superseded for those features.
 | **Timebox** | ≤ 60 minutes to phone demo |
 | **Audience** | Engineers, AI coding agents |
 
@@ -311,6 +313,7 @@ Trace to PRD §15:
 ## 12. References
 
 - [docs/PRD.md](./PRD.md) — Product requirements (Demo MVP)
+- [docs/RFC-0002-post-to-view-location.md](./RFC-0002-post-to-view-location.md) — Feed lock, location, maps deep links
 
 ---
 

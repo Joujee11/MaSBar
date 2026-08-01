@@ -1,12 +1,18 @@
 import type { ImageSourcePropType } from 'react-native';
 
+export type PostLocation = {
+  latitude: number;
+  longitude: number;
+  placeName: string;
+};
+
 export type LunchPost = {
   id: string;
   displayName: string;
-  placeName: string;
   createdAt: number;
   /** User posts: file:// or picker uri. Mock posts: bundled require() source. */
   photo: string | ImageSourcePropType;
+  location: PostLocation;
   isMock?: boolean;
 };
 
