@@ -1,6 +1,7 @@
 {
   "expo": {
     "name": "MaSBar",
+    "owner": "joujee11",
     "slug": "masbar",
     "version": "1.0.0",
     "orientation": "portrait",
