@@ -39,3 +39,13 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Cursor IDE
+.cursor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+credentials.json
+**/credentials.json

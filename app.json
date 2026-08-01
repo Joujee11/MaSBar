@@ -1,23 +1,31 @@
 {
   "expo": {
-    "name": "masbar-temp",
-    "slug": "masbar-temp",
+    "name": "MaSBar",
+    "slug": "masbar",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "masbartemp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "masbar",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "MaSBar needs camera access to capture your lunch photo.",
+        "NSPhotoLibraryUsageDescription": "MaSBar needs photo library access to pick your lunch photo."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0a0a0a",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -31,12 +39,22 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#0a0a0a"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MaSBar needs photo library access to pick your lunch photo.",
+          "cameraPermission": "MaSBar needs camera access to capture your lunch photo."
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }
